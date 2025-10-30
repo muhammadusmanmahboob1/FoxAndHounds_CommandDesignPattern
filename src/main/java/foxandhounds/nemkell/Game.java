@@ -1,4 +1,7 @@
-package foxandhounds.business_logic;
+package foxandhounds.nemkell;
+
+import foxandhounds.business_logic.Move;
+import foxandhounds.business_logic.Table;
 
 import java.util.List;
 

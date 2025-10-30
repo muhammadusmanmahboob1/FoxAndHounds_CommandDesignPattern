@@ -9,7 +9,7 @@ import java.util.Random;
 
 
 /**
- * A table represents the actual state of the fox-and-houds game. Its
+ * A board represents the actual state of the fox-and-houds game. Its
  * representation way is doubled with respect to the figures. One, it stores a
  * Fox and a list of hounds, second, it stores a matrix that stores the
  * positions as a character matrix. 'f' for fox, 'h' for hound, and ' ' for an
@@ -20,13 +20,13 @@ import java.util.Random;
  * if the hounds party has won (there is no possible move for the fox, it is
  * locked, it cannot ecape even through the gutter).
  */
-//@XmlType(propOrder = {"tableSize", "matrix", "isFoxOnMove"})
-public class Table {
+//@XmlType(propOrder = {"boardSize", "matrix", "isFoxOnMove"})
+public class Board {
 
     /**
-     * tableSize is the size of the table, of course.
+     * boardSize is the size of the board, of course.
      */
-    int tableSize;
+    int boardSize;
     /**
      * There is exactly one fox on the field.
      */
@@ -60,8 +60,8 @@ public class Table {
      */
     Boolean isFoxWinning = null;
 
-//    public Table() {
-//        matrix = new Character[tableSize][tableSize];
+//    public Board() {
+//        matrix = new Character[boardSize][boardSize];
 //    }
     public void addFox(Fox newFox) {
         fox = newFox;
@@ -112,13 +112,13 @@ public class Table {
         isFoxOnMove = b;
     }
 
-    public void setTableSize(int x) {
-        tableSize = x;
+    public void setBoardSize(int x) {
+        boardSize = x;
     }
 
     //@XmlElement
-    public int getTableSize() {
-        return tableSize;
+    public int getBoardSize() {
+        return boardSize;
     }
 
     public Character[][] getMatrix() {
@@ -130,15 +130,15 @@ public class Table {
      * fox-and-hounds game.
      *
      * @param size is the size
-     * @return the starter table object
+     * @return the starter board object
      */
-    public static Table getStarterTable(int size) {
+    public static Board getStarterBoard(int size) {
 
         if (size <= 3 || size > 12 || size % 2 != 0) {
             return null;
         }
-        Table answer = new Table();
-        answer.setTableSize(size);
+        Board answer = new Board();
+        answer.setBoardSize(size);
         answer.matrix = new Character[size][size];
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
@@ -162,15 +162,15 @@ public class Table {
      * game.
      *
      * @param size is the size
-     * @return the empty table object
+     * @return the empty board object
      */
-    public static Table getEmptyTable(int size) {
+    public static Board getEmptyBoard(int size) {
 
         if (size <= 3 || size > 12 || size % 2 != 0) {
             return null;
         }
-        Table answer = new Table();
-        answer.setTableSize(size);
+        Board answer = new Board();
+        answer.setBoardSize(size);
         answer.matrix = new Character[size][size];
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
@@ -184,7 +184,7 @@ public class Table {
 
     /**
      * This method determines the possible moves of the fox with respect to a
-     * actual table. It don't return with null by no means,, at least with an
+     * actual board. It don't return with null by no means,, at least with an
      * existing but empty list. It works according to the content of the matrix,
      * not the FOx and Hound objects.
      */
@@ -203,7 +203,7 @@ public class Table {
 
     /**
      * This method determines the possible moves of the fox with respect to a
-     * actual table. It don't return with null by no means,, at least with an
+     * actual board. It don't return with null by no means,, at least with an
      * existing but empty list. It works according to the content of the matrix,
      * not the FOx and Hound objects.
      */
@@ -239,7 +239,7 @@ public class Table {
         isFoxWinning = (getFox().getRow() <= 0);
         return isFoxWinning;
     }
-    /** This method executes a move on this table. The possibility of the move is not checked.*/
+    /** This method executes a move on this board. The possibility of the move is not checked.*/
     public void doMove(Move move) {
         Figure fig = move.getMover();
         int row = fig.getRow();
@@ -260,21 +260,21 @@ public class Table {
 
     @Override
     public String toString() {
-        int size = tableSize;
-        char[][] tableAsCharArray = new char[size][size];
+        int size = boardSize;
+        char[][] boardAsCharArray = new char[size][size];
         for (int row = 0; row < size; row++) {
             for (int col = 0; col < size; col++) {
-                tableAsCharArray[row][col] = '0';
+                boardAsCharArray[row][col] = '0';
             }
         }
-        tableAsCharArray[fox.getRow()][fox.getCol()] = 'f';
+        boardAsCharArray[fox.getRow()][fox.getCol()] = 'f';
         for (Hound h : hounds) {
-            tableAsCharArray[h.getRow()][h.getCol()] = 'h';
+            boardAsCharArray[h.getRow()][h.getCol()] = 'h';
         }
         StringBuilder sb = new StringBuilder("[\n");
         for (int row = 0; row < size; row++) {
             for (int col = 0; col < size; col++) {
-                sb.append(tableAsCharArray[row][col] + " ");
+                sb.append(boardAsCharArray[row][col] + " ");
             }
             sb.append("\n");
         }
@@ -301,7 +301,7 @@ public class Table {
 
         public void doAIMove(int depth) {
             FoxAndHoundsPosition aPosition = new FoxAndHoundsPosition();
-            aPosition.setN(tableSize);
+            aPosition.setN(boardSize);
             aPosition.setMatrix(matrix);
             FoxAndHoundsGame fahg = new FoxAndHoundsGame();
             Vector v;
@@ -314,13 +314,13 @@ public class Table {
     }
      */
         
-        /**This method decides for an integer that it fits into the table indices, 
-     * that is non-negative and less than the table size.
+        /**This method decides for an integer that it fits into the board indices, 
+     * that is non-negative and less than the board size.
      * @param n an index
-     * @return the condition if n it fits into the table indices
+     * @return the condition if n it fits into the board indices
      */
     private boolean fits(int n) {
-        return 0 <= n && n < tableSize;
+        return 0 <= n && n < boardSize;
     }
 
     /** This method choose a random hound move and executes it. 
@@ -339,8 +339,8 @@ public class Table {
 
     /** This method determines what move was found as best by AI that resulted the given new Position.
     private Move whatMoveWasDone(FoxAndHoundsPosition newPosition) {
-        Character[][] newMatrix = new Character[tableSize][tableSize];
-        for (int row = 0; row < tableSize; row++)  for (int col = 0; col < tableSize; col++)  
+        Character[][] newMatrix = new Character[boardSize][boardSize];
+        for (int row = 0; row < boardSize; row++)  for (int col = 0; col < boardSize; col++)  
                                 {newMatrix[row][col] = newPosition.matrix[row][col];}
         if (!isFoxOnMove) {
             for (Hound hound : hounds) {
@@ -374,9 +374,9 @@ public class Table {
     public void clear() {
         fox = null;
         hounds = new ArrayList<>();
-        matrix = new Character[tableSize][tableSize];
-        for (int i = 0; i < tableSize; i++) {
-            for (int j = 0; j < tableSize; j++) {
+        matrix = new Character[boardSize][boardSize];
+        for (int i = 0; i < boardSize; i++) {
+            for (int j = 0; j < boardSize; j++) {
                 matrix[i][j] = ' ';
             }
         }
