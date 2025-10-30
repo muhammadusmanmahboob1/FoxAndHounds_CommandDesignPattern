@@ -34,4 +34,23 @@ public class Board {
     public boolean isFoxOnMove() {
         return isFoxOnMove;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (int row = 0; row < boardSize; row++) {
+            for (int col = 0; col < boardSize; col++) {
+                Position pos = new Position(row, col);
+                if (foxPosition.equals(pos)) {
+                    sb.append("f");
+                } else if (houndsPositions.contains(pos)) {
+                    sb.append("h");
+                } else {
+                    sb.append(".");
+                }
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
 }

@@ -9,6 +9,12 @@ public class Position {
         this.col = col;
     }
 
+    public Position(Position hpos, Direction dir) {
+        this.row = hpos.row + dir.getRowStep();
+        this.col = hpos.col + dir.getColStep();
+
+    }
+
     public int getRow() {
         return row;
     }

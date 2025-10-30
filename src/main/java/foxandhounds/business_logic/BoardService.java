@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Random;
 
 public class BoardService {
-    private  Board board;
+    private Board board;
+    private final Random random = new Random();
 
     public BoardService(Board board) {
         this.board = board;
     }
-
 
     public Board getBoard() {
         return board;
@@ -24,24 +24,20 @@ public class BoardService {
         Direction dir = move.getDirection();
         Position foxPos = board.getFoxPosition();
         List<Position> houndPositions = new ArrayList<>(board.getHoundsPositions());
+
         if (fig instanceof Fox) {
-                        foxPos = new Position(  fig.getPosition().getRow() + dir.getRowStep(),
-                                     fig.getPosition().getCol() + dir.getColStep()
-                                );
-
-        } else  { // fig instanceOf Hound
-            Position houndPos = fig.getPosition();
+            foxPos = new Position(fig.getPosition().getRow() + dir.getRowStep(), fig.getPosition().getCol() + dir.getColStep());
+        } else if (fig instanceof Hound) {
+            Position from = fig.getPosition();
             for (int i = 0; i < houndPositions.size(); i++) {
-
-                if (houndPos.equals(houndPositions.get(i))) {
-                    houndPositions.set(i, new Position(  houndPos.getRow() + dir.getRowStep(),
-                                                        houndPos.getCol() + dir.getColStep()
-                                                        )
-                                        );
+                if (houndPositions.get(i).equals(from)) {
+                    houndPositions.set(i, new Position(from.getRow() + dir.getRowStep(), from.getCol() + dir.getColStep()));
                     break;
                 }
             }
         }
+
+        // new Board instance bacause Board is immutable
         board = new Board(board.getBoardSize(), foxPos, houndPositions, !board.isFoxOnMove());
     }
 
@@ -52,10 +48,10 @@ public class BoardService {
         if (foxPos == null) return moves;
 
         for (Direction dir : Direction.values()) {
-            int newRow = foxPos.getRow() + dir.getRowStep();
-            int newCol = foxPos.getCol() + dir.getColStep();
-            if (fits(newRow) && fits(newCol) && isEmpty(newRow, newCol)) {
-                moves.add(new Move(new Fox(new Position(newRow,newCol)), dir));
+            Position newPos = new Position(foxPos.getRow() + dir.getRowStep(), foxPos.getCol() + dir.getColStep());
+            if (fits(newPos) && isEmpty(newPos)) {
+                // a Move a jelenlegi Fox példányból indul
+                moves.add(new Move(new Fox(foxPos), dir));
             }
         }
         return moves;
@@ -66,10 +62,9 @@ public class BoardService {
         List<Move> moves = new ArrayList<>();
         for (Position hpos : board.getHoundsPositions()) {
             for (Direction dir : List.of(Direction.SOUTHEAST, Direction.SOUTHWEST)) {
-                int newRow = hpos.getRow() + dir.getRowStep();
-                int newCol = hpos.getCol() + dir.getColStep();
-                if (fits(newRow) && fits(newCol) && isEmpty(newRow, newCol)) {
-                    moves.add(new Move(new Hound(new Position(newRow,newCol)), dir));
+                Position newPos = new Position(hpos,dir);
+                if (fits(newPos) && isEmpty(newPos)) {
+                    moves.add(new Move(new Hound(hpos), dir));
                 }
             }
         }
@@ -78,20 +73,18 @@ public class BoardService {
 
     /** Win conditions */
     public boolean winFox() {
-        return board.getFoxPosition().getRow() <= 0;
+        return board.getFoxPosition().getRow() == 0;
     }
 
     public boolean winHounds() {
-        return  !winFox()
-                    &&
-                determineFoxPossibleMoves().isEmpty();
+        return !winFox() && determineFoxPossibleMoves().isEmpty();
     }
 
     /** Random moves */
     public void doARandomFoxMove() {
         List<Move> moves = determineFoxPossibleMoves();
         if (!moves.isEmpty()) {
-            Move move = moves.get(new Random().nextInt(moves.size()));
+            Move move = moves.get(random.nextInt(moves.size()));
             doMove(move);
         }
     }
@@ -99,27 +92,26 @@ public class BoardService {
     public void doARandomHoundMove() {
         List<Move> moves = determineHoundsPossibleMoves();
         if (!moves.isEmpty()) {
-            Move move = moves.get(new Random().nextInt(moves.size()));
+            Move move = moves.get(random.nextInt(moves.size()));
             doMove(move);
         }
     }
 
     /** Helpers */
-    private boolean fits(int n) {
-        return n >= 0 && n < board.getBoardSize();
+    private boolean fits(Position p) {
+        int n = board.getBoardSize();
+        return p.getRow() >= 0 && p.getCol() >= 0 && p.getRow() < n && p.getCol() < n;
     }
 
-    private boolean isEmpty(int row, int col) {
-        Position foxPos = board.getFoxPosition();
-        if (foxPos != null && foxPos.getRow() == row && foxPos.getCol() == col) return false;
+    private boolean isEmpty(Position p) {
+        if (board.getFoxPosition() != null && board.getFoxPosition().equals(p)) return false;
         for (Position hpos : board.getHoundsPositions()) {
-            if (hpos.getRow() == row && hpos.getCol() == col) return false;
+            if (hpos.equals(p)) return false;
         }
         return true;
     }
 
     public static Board getEmptyBoard(int n) {
-        return new Board(n, null, null, false);
+        return new Board(n, null, new ArrayList<>(), false);
     }
-
 }
