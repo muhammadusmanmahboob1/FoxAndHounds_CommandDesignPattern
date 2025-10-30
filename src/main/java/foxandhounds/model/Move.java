@@ -1,4 +1,4 @@
-package foxandhounds.business_logic;
+package foxandhounds.model;
 
 /** A Move is an operator. It is determined by a figure and a direction.
  * 
@@ -6,12 +6,9 @@ package foxandhounds.business_logic;
  */
 public class Move {
 
-    private Figure mover;
-    private Direction direction;
+    private final Figure mover;
+    private final Direction direction;
 
-    public Move(Figure p_mover) {
-        mover = p_mover;
-    }
 
     public Move(Figure p_mover, Direction p_direction) {
         mover = p_mover;
@@ -22,19 +19,11 @@ public class Move {
         return direction;
     }
 
-    public void setDirection(Direction p_direction) {
-        this.direction = p_direction;
-    }
-
-    public Figure getMover() {
+       public Figure getMover() {
         return mover;
     }
 
-    public void setMover(Figure p_mover) {
-        this.mover = p_mover;
-    }
-
-    @Override
+       @Override
     public String toString() {
         return "Move{" + "direction=" + direction + ", mover=" + mover + '}';
     }

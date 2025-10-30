@@ -3,11 +3,8 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package foxandhounds.business_logic;
+package foxandhounds.model;
 
-import java.io.StringReader;
-import java.io.StringWriter;
-import java.util.ArrayList;
 //import javax.xml.bind.JAXBContext;
 //import javax.xml.bind.JAXBException;
 //import javax.xml.bind.Marshaller;
@@ -15,6 +12,8 @@ import java.util.ArrayList;
 //import javax.xml.bind.annotation.XmlElement;
 //import javax.xml.bind.annotation.XmlRootElement;
 //import javax.xml.bind.annotation.XmlType;
+
+import foxandhounds.business_logic.BoardService;
 
 /**
  *
@@ -25,17 +24,19 @@ import java.util.ArrayList;
 //@XmlRootElement
 //@XmlType
 public class Model {
-    Table table;
-    public Model(int N) {table = Table.getEmptyTable(N);}
+    Board board;
+
+    public Model(int N) {
+        board = BoardService.getEmptyBoard(N);}
     public Model(){}
 
  //   @XmlElement(name="tablaelem")
-    public Table getTable() {
-        return table;
+    public Board getTable() {
+        return board;
     }
    
-    public void setTable(Table table) {
-        this.table = table;
+    public void setTable(Board board) {
+        this.board = board;
     }
     
     /** This method translates the table to an XML description automatically (by JAXB).

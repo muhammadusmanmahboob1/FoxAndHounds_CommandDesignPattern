@@ -1,14 +1,11 @@
 
-package foxandhounds.business_logic;
+package foxandhounds.model;
 
 /**
  * It is a common interface for the figures that reside at the table (fox, hounds).
  * @author valyis
  */
+
 public interface Figure {
-    int getCol();
-    int getRow();
-    void setCol(int x);
-    void setRow(int a);
-    
+      Position getPosition();
 }

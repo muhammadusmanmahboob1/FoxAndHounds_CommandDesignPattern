@@ -1,4 +1,4 @@
-package foxandhounds.business_logic;
+package foxandhounds.model;
 
 /**
  * The possible moves of the fox. The hounds are allowed to move only southwards.

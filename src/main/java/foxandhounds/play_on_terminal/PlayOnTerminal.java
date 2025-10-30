@@ -1,11 +1,11 @@
 
 package foxandhounds.play_on_terminal;
 
-import foxandhounds.business_logic.Direction;
-import foxandhounds.business_logic.Fox;
-import foxandhounds.business_logic.Hound;
-import foxandhounds.business_logic.Move;
-import foxandhounds.business_logic.Table;
+import foxandhounds.model.Direction;
+import foxandhounds.model.Fox;
+import foxandhounds.model.Hound;
+import foxandhounds.model.Move;
+import foxandhounds.model.Board;
 
 import java.sql.*;
 import java.util.Arrays;
@@ -19,6 +19,8 @@ import static java.lang.System.in;
  * @author valyis
  */
 public class PlayOnTerminal {
+
+
 
     static final Logger logger = Logger.getLogger(PlayOnTerminal.class.getName());
     static int size = -1;

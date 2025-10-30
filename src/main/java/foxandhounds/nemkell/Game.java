@@ -1,7 +1,7 @@
 package foxandhounds.nemkell;
 
-import foxandhounds.business_logic.Move;
-import foxandhounds.business_logic.Board;
+import foxandhounds.model.Move;
+import foxandhounds.model.Board;
 
 import java.util.List;
 
