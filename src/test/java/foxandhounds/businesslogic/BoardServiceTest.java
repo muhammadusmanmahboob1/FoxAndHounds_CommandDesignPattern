@@ -1,4 +1,4 @@
-package foxandhounds.business_logic;
+package foxandhounds.businesslogic;
 
 import foxandhounds.model.*;
 import org.junit.jupiter.api.BeforeEach;

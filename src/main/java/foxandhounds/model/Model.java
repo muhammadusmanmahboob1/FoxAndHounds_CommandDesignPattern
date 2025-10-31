@@ -13,7 +13,7 @@ package foxandhounds.model;
 //import javax.xml.bind.annotation.XmlRootElement;
 //import javax.xml.bind.annotation.XmlType;
 
-import foxandhounds.business_logic.BoardService;
+import foxandhounds.businesslogic.BoardService;
 
 /**
  *

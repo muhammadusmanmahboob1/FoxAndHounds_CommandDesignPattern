@@ -1,4 +1,4 @@
-package foxandhounds.business_logic;
+package foxandhounds.businesslogic;
 
 import foxandhounds.model.*;
 
@@ -114,4 +114,12 @@ public class BoardService {
     public static Board getEmptyBoard(int n) {
         return new Board(n, null, new ArrayList<>(), false);
     }
+
+    public static Board getStarterBoard(int n) {
+        List<Position> hpos = new ArrayList<>();
+        for (int i = 0; i < n; i++) { if(n%2 == 0) hpos.add(new Position(0,i)); }
+        return new Board(n, new Position(n-1,n-1), hpos, false);
+    }
+
+
 }

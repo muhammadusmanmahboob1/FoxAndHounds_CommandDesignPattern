@@ -1,6 +1,6 @@
-package foxandhounds.play_on_terminal;
+package foxandhounds.ui;
 
-import foxandhounds.business_logic.BoardService;
+import foxandhounds.businesslogic.BoardService;
 import foxandhounds.db.DbInit;
 import foxandhounds.model.*;
 
@@ -15,9 +15,9 @@ import static java.lang.System.in;
  * Adapted to use immutable Board and BoardService.
  * @author valyis
  */
-public class PlayOnTerminal {
+public class PlayOnTerminalOld {
 
-    static final Logger logger = Logger.getLogger(PlayOnTerminal.class.getName());
+    static final Logger logger = Logger.getLogger(PlayOnTerminalOld.class.getName());
     static int size = -1;
     static BoardService boardService = null;
     static Boolean humanPlaysWithFox = null;
