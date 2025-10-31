@@ -1,6 +1,7 @@
 package foxandhounds.play_on_terminal;
 
 import foxandhounds.business_logic.BoardService;
+import foxandhounds.db.DbInit;
 import foxandhounds.model.*;
 
 import java.sql.*;
@@ -25,6 +26,7 @@ public class PlayOnTerminal {
     static Boolean foxIsOnMove = null;
 
     public static void main(String[] args) {
+        DbInit.initDb();
         isLoadedAGame = questionForLoading();
         if (!isLoadedAGame) {
             readInSize();
@@ -68,7 +70,8 @@ public class PlayOnTerminal {
         int ID = -1;
         int IDMAX = -1;
         try (Connection connection = DriverManager.getConnection(
-                "jdbc:h2:tcp://localhost/~/test", "sa", "sa")) {
+                DbInit.getInMemoryUrl(), "sa", ""))
+                    {
             Statement statement = connection.createStatement();
             ResultSet resultSet = statement.executeQuery(queryForAllSavedGames);
             System.out.println("Here come the names of the saved games:");
@@ -96,7 +99,7 @@ public class PlayOnTerminal {
         }
 
         try (Connection connection = DriverManager.getConnection(
-                "jdbc:h2:tcp://localhost/~/test", "sa", "sa")) {
+                DbInit.getInMemoryUrl(), "sa", "")) {
 
             PreparedStatement preparedStatement = connection.prepareStatement(queryForOneSavedGameByID);
             preparedStatement.setInt(1, ID);
@@ -260,7 +263,7 @@ public class PlayOnTerminal {
     private static void saveThePlayedGame() {
         System.out.println("Saving the played game (if you wish)...");
         try (Connection connection =
-                     DriverManager.getConnection("jdbc:h2:tcp://localhost/~/test", "sa", "sa")) {
+                     DriverManager.getConnection(DbInit.getInMemoryUrl(), "sa", "")) {
             System.out.println("Please type in a new name (no spaces) or just press enter to skip:");
             scanner = new Scanner(in);
             String read = scanner.nextLine();
