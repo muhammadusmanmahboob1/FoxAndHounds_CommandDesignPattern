@@ -10,7 +10,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 
 public class DbInit {
-Server webServer;
+static Server webServer;
 
     public static void initInMemoryDb() throws Exception {
         String jdbcUrl = "jdbc:h2:mem:fox;DB_CLOSE_DELAY=-1";
@@ -38,8 +38,7 @@ Server webServer;
             System.out.println("In-memory H2 DB initialized.");
         } catch (Exception e) {
             System.err.println("DB INIT FAILED: " + e.getMessage());
-            e.printStackTrace();
-            return;
+
         }
     }
     public static void stopWebServer() {
