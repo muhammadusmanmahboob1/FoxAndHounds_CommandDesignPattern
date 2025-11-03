@@ -52,7 +52,7 @@ public class BoardServiceTest {
         serviceUnderTest.doMove(move);
         Board newBoard = serviceUnderTest.getBoard();
 
-        assertEquals(new Position(1, 2), newBoard.getHoundsPositions().get(0));
+        assertEquals(new Position(1, 2), newBoard.getHoundsPositions().getFirst());
         assertEquals(foxStart, newBoard.getFoxPosition());
         assertFalse(newBoard.isFoxOnMove());
     }
@@ -64,7 +64,7 @@ public class BoardServiceTest {
         // 4 irányba léphet, ha minden üres
         assertTrue(moves.size() <= 4);
         for (Move m : moves) {
-            assertTrue(m.getMover() instanceof Fox);
+            assertInstanceOf(Fox.class, m.getMover());
             assertNotNull(m.getDirection());
         }
     }
@@ -74,7 +74,7 @@ public class BoardServiceTest {
         List<Move> moves = serviceUnderTest.determineHoundsPossibleMoves();
         assertFalse(moves.isEmpty());
         for (Move m : moves) {
-            assertTrue(m.getMover() instanceof Hound);
+            assertInstanceOf(Hound.class, m.getMover());
             assertNotNull(m.getDirection());
         }
     }
@@ -125,8 +125,8 @@ public class BoardServiceTest {
     }
 
     @Test
-    public void testFits() throws Exception {
-        // fits method is not callable from her, but indirectly:in determineFOxpossibleMoves
+    public void testFits() {
+        // fits method is not callable from here, but indirectly:in determineFOxpossibleMoves
         assertTrue(serviceUnderTest.determineFoxPossibleMoves().stream()
                 .allMatch(m -> m.getMover().getPosition().getRow() >= 0));
 
@@ -142,7 +142,8 @@ public class BoardServiceTest {
     }
     @Test
     public void testIsEmpty() {
-        // fits method is not callable from her, but indirectly:in determineFOxpossibleMoves
+        // isEmpty method is not callable from here, but indirectly:in determineFOxpossibleMoves
+        // yet not implemented
         assertTrue(true);
 
     }

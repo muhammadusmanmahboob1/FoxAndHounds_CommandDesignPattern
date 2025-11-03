@@ -41,9 +41,10 @@ public class Board {
         for (int row = 0; row < boardSize; row++) {
             for (int col = 0; col < boardSize; col++) {
                 Position pos = new Position(row, col);
-                if (foxPosition.equals(pos)) {
+
+                if (foxPosition != null && foxPosition.equals(pos)) {
                     sb.append("f");
-                } else if (houndsPositions.contains(pos)) {
+                } else if (houndsPositions != null && houndsPositions.contains(pos)) {
                     sb.append("h");
                 } else {
                     sb.append(".");
@@ -53,4 +54,5 @@ public class Board {
         }
         return sb.toString();
     }
+
 }
