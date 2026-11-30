@@ -112,7 +112,7 @@ public class BoardService {
     }
 
     public static Board getEmptyBoard(int n) {
-        return new Board(n, null, new ArrayList<>(), false);
+        return new Board(n, null, null, false);
     }
 
     public static Board getStarterBoard(int n) {
